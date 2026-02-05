@@ -31,9 +31,16 @@ class Bitonic
     static void bitonicSort(std::vector<value_type>& arr, Direction direction);
 
   private:
-    static void bitonic_sort(std::vector<value_type>& arr, std::size_t begin, std::size_t end,
+    static void bitonic_sort_recoursive(std::vector<value_type>& arr, std::size_t begin, std::size_t end,
                              Direction direction);
+
+    static void bitonic_sort_iterative(std::vector<T>& arr, Direction direction);
+
     static void bitonic_merge(std::vector<value_type>& arr, std::size_t begin, std::size_t end,
                               Direction direction);
     static bool wrong_direction(value_type& lhs, value_type& rhs, Direction direction);
+
+    static void direction_swap(value_type& lhs, value_type& rhs, Direction direction);
 };
+
+
